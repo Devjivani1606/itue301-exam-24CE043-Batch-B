@@ -40,14 +40,9 @@ export default function NavBar() {
           )}
 
           {token && role === 'doctor' && (
-            <>
-              <Link to="/doctor" className={isActive('/doctor')}>
-                Doctor Panel
-              </Link>
-              <Link to="/my-appointments" className={isActive('/my-appointments')}>
-                Appointments View
-              </Link>
-            </>
+            <Link to="/doctor" className={isActive('/doctor')}>
+              Doctor Panel
+            </Link>
           )}
 
           {token && (
