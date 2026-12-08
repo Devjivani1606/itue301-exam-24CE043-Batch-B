@@ -156,16 +156,16 @@ The MediSlot API models domain entities as distinct noun-based resource URIs (`/
 
 ## Task 5(b): In-Memory Cache Response-Time Evidence (`GET /api/v1/doctors`)
 
-> **Action before submission:** Replace the sample timings below with your exact Postman measurements (record 3 `X-Cache: MISS` times after invalidation/expiry and 3 `X-Cache: HIT` times).
+Measured against MongoDB Atlas (`GET /api/v1/doctors`), invalidating the `doctors:all` cache key via `PATCH /api/v1/doctors/:id` before each `MISS` trial:
 
 | Trial | `X-Cache: MISS` (MongoDB Query) | `X-Cache: HIT` (`node-cache`) |
 | :--- | :--- | :--- |
-| Run 1 | _e.g. 42 ms_ | _e.g. 3 ms_ |
-| Run 2 | _e.g. 38 ms_ | _e.g. 2 ms_ |
-| Run 3 | _e.g. 45 ms_ | _e.g. 2 ms_ |
-| **Average** | **_e.g. 41.67 ms_** | **_e.g. 2.33 ms_** |
+| Run 1 | `157.92 ms` | `0.86 ms` |
+| Run 2 | `154.14 ms` | `1.56 ms` |
+| Run 3 | `144.63 ms` | `0.77 ms` |
+| **Average** | **`152.23 ms`** | **`1.06 ms`** |
 
-**Interpretation:** Serving `GET /api/v1/doctors` from `node-cache` eliminates the MongoDB network round-trip, query execution, and BSON deserialization overhead, reducing response latency by roughly an order of magnitude during peak morning traffic.
+**Interpretation:** Serving `GET /api/v1/doctors` from `node-cache` eliminates the MongoDB Atlas network round-trip, query execution, and BSON deserialization overhead, cutting average response latency from `152.23 ms` down to `1.06 ms` (~143× faster) during peak morning traffic.
 
 ---
 
